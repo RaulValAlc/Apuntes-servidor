@@ -4,7 +4,7 @@ class Clave
 {
     private $clave;
 
-    public function __construct(string|null $n1, string|null $n2, string|null $n3, string|null $n4)
+    public function __construct(string|null $n1 = null, string|null $n2 = null, string|null $n3 = null, string|null $n4 = null)
     {
         if ($n1 == null || $n2 == null || $n3 == null || $n4 == null) {
             $this->generarClave();
@@ -18,13 +18,12 @@ class Clave
 
     public function generarClave(): void
     {
+        $this->clave = [];
         $colores = ["azul", "rojo", "naranja", "verde", "violeta", "amarillo", "marron", "rosa"];
-        for ($i = 0; $i < 4; $i++) {
-            $col = random_int(0, 7);
-            if (!isset($this->clave[$colores[$col]])) {
-                $this->clave[0] = $colores[$col];
-            } else {
-                $i--;
+        while (count($this->clave) < 4) {
+            $colorAleatorio = $colores[random_int(0, 7)];
+            if (!in_array($colorAleatorio, $this->clave)) {
+                $this->clave[] = $colorAleatorio;
             }
         }
     }
@@ -32,6 +31,14 @@ class Clave
     public function getClave(): array
     {
         return $this->clave;
+    }
+
+    public function __toString(): string{
+        $texto = "";
+        for($i = 0; $i < 4; $i++){
+            $texto .= ($i+1).": ".$this->clave[$i] ." ";
+        }
+        return $texto;
     }
 
 }
